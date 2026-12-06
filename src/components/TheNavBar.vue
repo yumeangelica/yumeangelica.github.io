@@ -1,6 +1,7 @@
 <template>
   <nav class="navbar navbar-expand-md navbar-light" role="navigation" :aria-label="$t('nav.ariaLabel')" @keydown.esc="closeNav">
     <a href="#main-content" class="visually-hidden-focusable">{{ $t('nav.skipToContent') }}</a>
+    <TheSeasonalEffect />
     <div class="container-fluid">
       <!-- Toggler -->
       <button class="navbar-toggler ms-auto" type="button" @click="toggleNav" aria-controls="navbarNav" :aria-expanded="showNav ? 'true' : 'false'"
@@ -32,6 +33,7 @@
 
 
 <script lang="ts">
+import TheSeasonalEffect from 'components/TheSeasonalEffect.vue'
 import { defineComponent } from 'vue'
 
 interface NavBarState {
@@ -41,6 +43,7 @@ interface NavBarState {
 
 export default defineComponent({
   name: 'TheNavBar',
+  components: { TheSeasonalEffect },
   data(): NavBarState {
     return {
       showNav: false,

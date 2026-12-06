@@ -64,6 +64,10 @@ const EN_FALLBACK = {
   footer: {
     copyright: '© 2020 - {year} yumeangelica.github.io. All Rights Reserved.',
   },
+  seasonalEffect: {
+    snowfall: 'Snowfall',
+    blossoms: 'Cherry blossom petals',
+  },
   intro: { title: 'Software Development Portfolio' },
 } satisfies MessageRecord
 
