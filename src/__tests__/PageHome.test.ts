@@ -26,7 +26,7 @@ const i18nMocks = {
       'yume.text': 'Fact',
       'drives.title': 'Drives',
       'contact.title': 'Contact',
-      'contact.linkedinPrompt': 'email@example.dev',
+      'contact.emailPrompt': 'email@example.dev',
       'contact.imageAlt': 'Contact image',
       'contact.githubPrompt': 'Social',
       'contact.visitLinkedin': 'Visit my LinkedIn profile',
@@ -127,14 +127,10 @@ describe('PageHome.vue', () => {
     await flushPromises()
 
     const buttons = wrapper.findAll('.contact-button')
-    expect(buttons.length).toBe(2)
+    expect(buttons.length).toBe(1)
 
-    const linkedin = buttons.find((link) => link.text() === 'LinkedIn')
-    expect(linkedin).toBeDefined()
-    if (!linkedin) throw new Error('Expected the LinkedIn contact link')
-    expect(linkedin.attributes('href')).toBe(
-      'https://www.linkedin.com/in/yumeangelica/',
-    )
+    // LinkedIn is hidden for now (SHOW_LINKEDIN in src/socialLinks.ts)
+    expect(buttons.find((link) => link.text() === 'LinkedIn')).toBeUndefined()
 
     const github = buttons.find((link) => link.text() === 'GitHub')
     expect(github).toBeDefined()

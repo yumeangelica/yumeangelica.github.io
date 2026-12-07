@@ -101,7 +101,7 @@
 
     <section class="contact section-wash">
       <h2 id="contact">{{ $t('contact.title') }}</h2>
-      <p>{{ $t('contact.linkedinPrompt') }}</p>
+      <p>{{ $t('contact.emailPrompt') }}</p>
 
       <p class="introduction-highlights-paragraph">
         <img class="contact-image" src="/assets/profile/angelica-contact.webp" :alt="$t('contact.imageAlt')" width="8072" height="767" loading="lazy" />
@@ -110,7 +110,7 @@
       <p>{{ $t('contact.githubPrompt') }}</p>
 
       <div class="contact-buttons">
-        <a href="https://www.linkedin.com/in/yumeangelica/" class="contact-button" target="_blank"
+        <a v-if="showLinkedin" :href="linkedinUrl" class="contact-button" target="_blank"
           :aria-label="$t('common.externalLinkAriaLabel', { label: $t('contact.visitLinkedin') })" rel="noopener">
           <svg class="contact-button-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -135,6 +135,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import { fetchData } from '../dataCache'
+import { LINKEDIN_URL, SHOW_LINKEDIN } from '../socialLinks'
 import type { Technology } from '../types/portfolio'
 
 interface CategorizedTechnologyGroup {
@@ -147,6 +148,8 @@ interface PageHomeState {
   isTooltipVisible: boolean
   loading: boolean
   fetchError: boolean
+  showLinkedin: boolean
+  linkedinUrl: string
 }
 
 export default defineComponent({
@@ -157,6 +160,8 @@ export default defineComponent({
       isTooltipVisible: false,
       loading: true,
       fetchError: false,
+      showLinkedin: SHOW_LINKEDIN,
+      linkedinUrl: LINKEDIN_URL,
     }
   },
   mounted() {

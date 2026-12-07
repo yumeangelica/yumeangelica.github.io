@@ -19,12 +19,18 @@
           <span class="visually-hidden">{{ extraTechs.join(', ') }}</span>
         </span>
       </div>
-      <ul v-if="highlights.length" class="project-highlights">
-        <li v-for="info in highlights" :key="info" class="additional-info">
+      <ul v-if="highlights.length" :id="highlightsId" class="project-highlights">
+        <li v-for="info in shownHighlights" :key="info" class="additional-info">
           {{ info }}
         </li>
       </ul>
-      <div class="buttons">
+      <button v-if="isCollapsible" type="button" class="highlights-toggle" :aria-expanded="highlightsExpanded"
+        :aria-controls="highlightsId" @click="highlightsExpanded = !highlightsExpanded">
+        {{ highlightsExpanded
+          ? $t('projectCard.showLessHighlights')
+          : $t('projectCard.showMoreHighlights', { count: hiddenHighlightCount }) }}
+      </button>
+      <div v-if="links.length" class="buttons">
         <a v-for="link in links" :key="link.text" :href="link.url" class="project-button" target="_blank" rel="noopener"
           :aria-label="$t('projectCard.linkAriaLabel', { linkText: link.text, projectTitle: projectTitle })">
           {{ link.text }}
@@ -44,6 +50,20 @@ import type { ProjectCardProject, Technology } from '../types/portfolio'
 // (e.g. 16 technologies) don't overwhelm the card.
 const MAX_VISIBLE_TECH_ICONS = 8
 
+// Long highlight lists collapse behind a "Show N more" toggle so one detailed
+// project doesn't stretch its card far past the others. A toggle that would
+// hide a single line isn't worth the extra click, so collapsing starts only
+// when at least two lines would be hidden.
+const MAX_VISIBLE_HIGHLIGHTS = 3
+const MIN_HIDDEN_HIGHLIGHTS = 2
+
+let highlightsIdCounter = 0
+
+interface ProjectCardState {
+  highlightsExpanded: boolean
+  highlightsId: string
+}
+
 export default defineComponent({
   name: 'TheProjectCard',
   props: {
@@ -55,6 +75,13 @@ export default defineComponent({
       type: Array as PropType<readonly Technology[]>,
       required: true,
     },
+  },
+  data(): ProjectCardState {
+    highlightsIdCounter += 1
+    return {
+      highlightsExpanded: false,
+      highlightsId: `project-highlights-${highlightsIdCounter}`,
+    }
   },
   computed: {
     projectTitle() {
@@ -72,6 +99,21 @@ export default defineComponent({
     },
     highlights() {
       return this.additionalInfo.slice(1)
+    },
+    isCollapsible() {
+      return (
+        this.highlights.length >= MAX_VISIBLE_HIGHLIGHTS + MIN_HIDDEN_HIGHLIGHTS
+      )
+    },
+    hiddenHighlightCount() {
+      return this.isCollapsible
+        ? this.highlights.length - MAX_VISIBLE_HIGHLIGHTS
+        : 0
+    },
+    shownHighlights() {
+      return this.isCollapsible && !this.highlightsExpanded
+        ? this.highlights.slice(0, MAX_VISIBLE_HIGHLIGHTS)
+        : this.highlights
     },
     links() {
       return Array.isArray(this.project?.links) ? this.project.links : []
@@ -179,6 +221,36 @@ export default defineComponent({
   left: 0.15em;
   top: 0;
   font-size: 0.95em;
+}
+
+/* "Show N more" / "Show less": quiet pill under the highlights, 44px target */
+.highlights-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -6px 0 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-card-heading);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--transition-fast) ease, border-color var(--transition-fast) ease;
+}
+
+.highlights-toggle:hover {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-primary-light);
+}
+
+.highlights-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* Project type as a small pill over the image corner */

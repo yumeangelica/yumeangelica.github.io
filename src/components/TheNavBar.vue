@@ -21,8 +21,8 @@
             <a href="https://github.com/yumeangelica" class="nav-link" target="_blank" rel="noopener" @click="closeNav"
               :aria-label="$t('common.externalLinkAriaLabel', { label: $t('nav.github') })">{{ $t('nav.github') }}</a>
           </li>
-          <li class="nav-item">
-            <a href="https://www.linkedin.com/in/yumeangelica/" class="nav-link" target="_blank" rel="noopener" @click="closeNav"
+          <li v-if="showLinkedin" class="nav-item">
+            <a :href="linkedinUrl" class="nav-link" target="_blank" rel="noopener" @click="closeNav"
               :aria-label="$t('common.externalLinkAriaLabel', { label: $t('nav.linkedin') })">{{ $t('nav.linkedin') }}</a>
           </li>
         </ul>
@@ -35,8 +35,11 @@
 <script lang="ts">
 import TheSeasonalEffect from 'components/TheSeasonalEffect.vue'
 import { defineComponent } from 'vue'
+import { LINKEDIN_URL, SHOW_LINKEDIN } from '../socialLinks'
 
 interface NavBarState {
+  showLinkedin: boolean
+  linkedinUrl: string
   showNav: boolean
   resizeTimeout: number | null
 }
@@ -46,6 +49,8 @@ export default defineComponent({
   components: { TheSeasonalEffect },
   data(): NavBarState {
     return {
+      showLinkedin: SHOW_LINKEDIN,
+      linkedinUrl: LINKEDIN_URL,
       showNav: false,
       resizeTimeout: null,
     }
