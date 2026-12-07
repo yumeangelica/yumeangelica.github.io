@@ -472,7 +472,7 @@ export default defineComponent({
   padding: 8px 14px;
   color: var(--color-primary-dark);
   background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.62), rgba(253, 244, 251, 0.96)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.62), rgba(254, 244, 249, 0.96)),
     var(--color-surface-pink);
   border: 1.5px solid var(--color-primary-light);
   border-radius: var(--radius-pill);
@@ -523,7 +523,7 @@ export default defineComponent({
   width: 100%;
   padding: 7px;
   background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.58), rgba(253, 244, 251, 0.94)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.58), rgba(254, 244, 249, 0.94)),
     var(--color-surface-pink);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-lg);

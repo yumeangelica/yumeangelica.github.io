@@ -49,11 +49,13 @@ describe('TheSeasonalEffect.vue', () => {
     try {
       const button = wrapper.get('button')
       expect(button.text()).toBe('🌸')
+      expect(wrapper.findAll('.seasonal-particle')).toHaveLength(24)
 
       await vi.advanceTimersByTimeAsync(1)
       expect(button.attributes('aria-label')).toBe('seasonalEffect.snowfall')
       expect(button.text()).toBe('❄︎')
       expect(wrapper.classes()).not.toContain('seasonal-effect--blossoms')
+      expect(wrapper.findAll('.seasonal-particle')).toHaveLength(96)
 
       await vi.advanceTimersByTimeAsync(nextSpring - winterStart)
       expect(button.attributes('aria-label')).toBe('seasonalEffect.blossoms')

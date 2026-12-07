@@ -19,7 +19,8 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 
-const PARTICLE_COUNT = 24
+const SNOW_PARTICLE_COUNT = 96
+const BLOSSOM_PARTICLE_COUNT = 24
 const BLOSSOM_START = '03-21T00:00:00+09:00'
 const SNOW_START = '11-01T00:00:00+02:00'
 // Longer delays overflow the browser's signed 32-bit timeout.
@@ -47,22 +48,28 @@ export default defineComponent({
       enabled: true,
       showBlossoms: getSeason(Date.now()).showBlossoms,
       seasonTimer: undefined as number | undefined,
-      particles: Array.from({ length: PARTICLE_COUNT }, (_, index) => {
+    }
+  },
+  computed: {
+    particles() {
+      const count = this.showBlossoms
+        ? BLOSSOM_PARTICLE_COUNT
+        : SNOW_PARTICLE_COUNT
+
+      return Array.from({ length: count }, (_, index) => {
         const depth = Math.random()
         const duration = 30 - depth * 14
 
         return {
-          left: `${((index + Math.random()) / PARTICLE_COUNT) * 100}%`,
+          left: `${((index + Math.random()) / count) * 100}%`,
           '--particle-size': `${3 + depth * 5}px`,
           '--particle-drift': `${4 + Math.random() * 8}px`,
           animationDuration: `${duration}s`,
           animationDelay: `${-Math.random() * duration}s`,
           opacity: 0.45 + depth * 0.4,
         }
-      }),
-    }
-  },
-  computed: {
+      })
+    },
     label(): string {
       return this.showBlossoms
         ? this.$t('seasonalEffect.blossoms')
@@ -110,6 +117,12 @@ export default defineComponent({
   background-color: var(--color-white);
   box-shadow: 0 0 2px var(--color-primary);
   animation: seasonal-fall linear infinite;
+}
+
+.seasonal-effect:not(.seasonal-effect--blossoms) .seasonal-particle:nth-child(5n + 1) {
+  width: calc(var(--particle-size) + 1px);
+  height: calc(var(--particle-size) + 1px);
+  box-shadow: 0 0 2px var(--color-primary), 0 0 1px var(--color-primary);
 }
 
 .seasonal-effect--blossoms .seasonal-particle {
