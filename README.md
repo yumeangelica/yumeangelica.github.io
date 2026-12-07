@@ -49,6 +49,9 @@ The portfolio is intentionally public-safe. It should not contain employer-inter
 
 ## Getting started
 
+Use the Bun version in `package.json` and a Node.js release supported by jsdom
+(22.22.2 or newer in Node 22, 24.15.0 or newer in Node 24, or Node 26 and later).
+
 Install dependencies:
 
 ```bash
@@ -78,6 +81,9 @@ TypeScript 6 compatibility boundary required by `vue-tsc`. TypeScript 7 checks
 ordinary `.ts` projects; `vue-tsc` retains TypeScript 6 only for Vue SFC and
 template-aware checking until Volar supports the TypeScript 7 API.
 
+The test utilities pull in `glob` and `minimatch` through `js-beautify`.
+Keep the scoped overrides until the upstream packages resolve patched versions.
+
 Preview the production build:
 
 ```bash
@@ -92,6 +98,7 @@ Current accessibility considerations include:
 - Semantic page sections and headings
 - Keyboard-focus styles for interactive elements
 - Reduced-motion support via `prefers-reduced-motion`
+- Keyboard-accessible seasonal effects toggle, hidden in reduced-motion and forced-colors modes
 - Alt text for meaningful images, with decorative imagery hidden from assistive tech
 - "Opens in new tab" cues on external links
 - Mobile-first layout with 44px touch targets, safe-area handling, and reduced-motion support
@@ -102,6 +109,27 @@ Theme colors were reviewed against WCAG 2.2 AA contrast targets; see
 
 Open accessibility and performance work is tracked only in
 [`docs/audit-followups.md`](docs/audit-followups.md) to avoid duplicated lists drifting apart.
+
+## Seasonal effects
+
+| Annual switch                                             | Effect                        | Navigation button |
+| --------------------------------------------------------- | ----------------------------- | ----------------- |
+| November 1 at 00:00 in Finland (UTC+02:00)                | Falling snow                  | Snowflake         |
+| March 21 at 00:00 in Japan (March 20 at 17:00 in Finland) | Falling cherry blossom petals | Sakura            |
+
+The effect and its button switch together, including on an open page. The navigation
+button turns the effect on or off for the current visit. That choice follows you
+between routes and through a season change. Both effects are hidden when the browser
+requests reduced motion or forced colors.
+
+The schedule uses the browser clock. The spring date is fixed to the
+[2027 Gifu first-bloom estimate](https://sakurabloom.ai/gifu/). To change either
+date, edit the schedule in [`TheSeasonalEffect.vue`](src/components/TheSeasonalEffect.vue)
+and update the focused test. It checks both switches with a simulated clock.
+
+```bash
+bun run test src/__tests__/TheSeasonalEffect.test.ts
+```
 
 ## Security, privacy, and public-safety notes
 
