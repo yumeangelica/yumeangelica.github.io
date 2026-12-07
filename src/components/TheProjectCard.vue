@@ -189,7 +189,7 @@ export default defineComponent({
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   /* whisper-pink surface at high alpha so the label stays readable over any image */
-  background-color: rgba(253, 244, 251, 0.92);
+  background-color: rgba(254, 244, 249, 0.92);
   color: var(--color-card-heading);
   font-size: 0.7rem;
   font-weight: 600;

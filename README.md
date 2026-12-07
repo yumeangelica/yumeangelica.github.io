@@ -122,6 +122,9 @@ button turns the effect on or off for the current visit. That choice follows you
 between routes and through a season change. Both effects are hidden when the browser
 requests reduced motion or forced colors.
 
+Snow uses 96 flakes on wider screens and 48 below the navigation breakpoint. Some
+flakes are larger with a stronger outline to show up against light backgrounds.
+
 The schedule uses the browser clock. The spring date is fixed to the
 [2027 Gifu first-bloom estimate](https://sakurabloom.ai/gifu/). To change either
 date, edit the schedule in [`TheSeasonalEffect.vue`](src/components/TheSeasonalEffect.vue)

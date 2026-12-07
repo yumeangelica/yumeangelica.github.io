@@ -25,14 +25,15 @@
   ); /* deepest shade: emphasis text, mobile nav links, dark hovers */
 
   /* Page surfaces and body text */
-  --color-background: rgb(255, 250, 253); /* page background */
+  --color-background: rgb(255, 241, 247); /* page background */
   --color-text: rgb(33, 33, 33); /* default body text */
   --color-heading: var(--color-primary); /* global section headings (h1–h5) */
   --color-accent: rgb(165, 79, 144); /* active navigation link */
 
   /* Component-specific surfaces and accents */
   --color-nav-bg: var(--color-primary-light); /* navbar background */
-  --color-card-bg: rgb(254, 239, 249); /* project-card background */
+  /* tiles, chips, filter pills: keep a step pinker than --color-background */
+  --color-card-bg: rgb(254, 230, 243);
   --color-card-heading: rgb(
     145,
     52,
@@ -60,9 +61,11 @@
   ); /* --color-primary-light at 65% alpha: soft borders, photo ring */
 
   /* Whisper surfaces — very pale pink and lilac card/menu backgrounds;
-     used instead of pure white so every surface stays in the palette */
-  --color-surface-pink: rgb(253, 244, 251);
-  --color-surface-lilac: rgb(247, 240, 252);
+     used instead of pure white so every surface stays in the palette.
+     Keep them warm (pink ≈ --color-background hue, lilac ≈
+     --color-primary-light hue) or cards read blue on the pink page */
+  --color-surface-pink: rgb(254, 244, 249);
+  --color-surface-lilac: rgb(252, 240, 249);
 
   /* Shadows — layered and plum-tinted (from --color-primary-dark rgb(95, 41, 74)) for a softer feel than grey */
   --shadow-sm:
