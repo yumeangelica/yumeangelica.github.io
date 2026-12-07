@@ -1,6 +1,6 @@
 const DEFAULT_TITLE = "Angelica's software development portfolio"
 const DEFAULT_DESCRIPTION =
-  'Early-career software developer portfolio featuring accessible Vue and Nuxt web applications, full-stack projects, Python automation, testing, delivery discipline, and security-aware development'
+  'Software developer portfolio featuring accessible Vue and Nuxt web applications, full-stack projects, Python automation, testing, delivery discipline, and security-aware development'
 const SITE_ORIGIN = 'https://yumeangelica.github.io'
 
 interface SeoMetaLike {

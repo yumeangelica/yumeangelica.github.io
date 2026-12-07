@@ -33,6 +33,8 @@ describe('TheProjectCard.vue', () => {
   ): string => {
     const messages: Record<string, string> = {
       'projectCard.technologiesLabel': 'Technologies used',
+      'projectCard.showMoreHighlights': `Show ${params.count} more`,
+      'projectCard.showLessHighlights': 'Show less',
       'projectCard.linkAriaLabel': `Visit ${params.linkText} for ${params.projectTitle} (opens in new tab)`,
       'projects.filters.types.frontend.label': 'Frontend',
     }
@@ -187,5 +189,60 @@ describe('TheProjectCard.vue', () => {
 
     expect(wrapper.findAll('.small-devicon')).toHaveLength(0)
     expect(wrapper.findAll('.additional-info')).toHaveLength(0)
+  })
+
+  function mountWithHighlights(count: number) {
+    return mount(TheProjectCard, {
+      props: {
+        project: {
+          ...mockProject,
+          additionalInfo: [
+            'Summary',
+            ...Array.from({ length: count }, (_, i) => `Highlight ${i + 1}`),
+          ],
+        },
+        technologies: mockTechnologies,
+      },
+      global: {
+        mocks: {
+          $t: projectCardT,
+          $tm: identityI18n,
+        },
+      },
+    })
+  }
+
+  it('shows every highlight without a toggle when at most one would be hidden', () => {
+    const wrapper = mountWithHighlights(4)
+
+    expect(wrapper.findAll('.additional-info')).toHaveLength(4)
+    expect(wrapper.find('.highlights-toggle').exists()).toBe(false)
+  })
+
+  it('collapses long highlight lists behind an accessible toggle', async () => {
+    const wrapper = mountWithHighlights(7)
+    const toggle = wrapper.find('button.highlights-toggle')
+    const list = wrapper.find('ul.project-highlights')
+
+    expect(wrapper.findAll('.additional-info')).toHaveLength(3)
+    expect(toggle.attributes('type')).toBe('button')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(toggle.attributes('aria-controls')).toBe(list.attributes('id'))
+    expect(toggle.text()).toBe('Show 4 more')
+
+    await toggle.trigger('click')
+    expect(wrapper.findAll('.additional-info')).toHaveLength(7)
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(toggle.text()).toBe('Show less')
+
+    await toggle.trigger('click')
+    expect(wrapper.findAll('.additional-info')).toHaveLength(3)
+  })
+
+  it('gives each card a unique highlights list id', () => {
+    const first = mountWithHighlights(7).find('ul.project-highlights')
+    const second = mountWithHighlights(7).find('ul.project-highlights')
+
+    expect(first.attributes('id')).not.toBe(second.attributes('id'))
   })
 })

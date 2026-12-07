@@ -8,7 +8,7 @@ Status: Active public portfolio
 
 ## Overview
 
-This repository contains my public portfolio site, selected project cards, and career-facing copy for early-career software developer roles. The site presents Vue/frontend, full-stack, Python automation, and supporting learning projects in a recruiter-friendly format, with the portfolio site itself as the lead public proof.
+This repository contains my public portfolio site, selected project cards, and career-facing copy for software developer roles. The site presents Vue/frontend, full-stack, Python automation, and supporting learning projects in a recruiter-friendly format, with the portfolio site itself as the lead public proof.
 
 The portfolio is intentionally public-safe. It should not contain employer-internal code, private project data, secrets, API keys, customer details, proprietary system names, or unpublished workplace information.
 
@@ -137,7 +137,7 @@ bun run test src/__tests__/TheSeasonalEffect.test.ts
 ## Security, privacy, and public-safety notes
 
 - This repository is public and must not contain secrets, tokens, API keys, cookies, private data, or employer-internal details.
-- Employer references should stay public-safe and use `OP Pohjola` where the current employer is mentioned.
+- Employer references should stay public-safe and use `OP Pohjola` where the former employer (fixed-term trainee role, ended August 2026) is mentioned.
 - Project cards should not publish target-specific scraping details, bypass wording, fake-traffic wording, or private operational details.
 - Automation projects should be described as allowed public-source monitoring, data extraction, parsing, persistence, and notifications with responsible-use boundaries.
 - Dependency updates should be reviewed through lockfile changes, local checks, and pull request review.

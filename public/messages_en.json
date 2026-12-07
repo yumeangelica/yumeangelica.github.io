@@ -10,7 +10,7 @@
   "seo": {
     "home": {
       "title": "Angelica's portfolio | Software development",
-      "description": "Early-career software developer portfolio featuring accessible Vue and Nuxt web applications, full-stack projects, Python automation, testing, delivery discipline, and security-aware development"
+      "description": "Software developer portfolio featuring accessible Vue and Nuxt web applications, full-stack projects, Python automation, testing, delivery discipline, and security-aware development"
     },
     "projects": {
       "title": "Angelica's projects | Selected software development work",
@@ -42,14 +42,14 @@
     "title": "Software Development Portfolio",
     "segments": [
       {
-        "text": "I'm an "
+        "text": "I'm a "
       },
       {
         "type": "highlight",
-        "text": "early-career software developer"
+        "text": "software developer"
       },
       {
-        "text": " building accessible, well-tested web applications with Vue, Nuxt, React, TypeScript, JavaScript, and a growing Python automation track. I work with a modern toolchain and care about clear interfaces, maintainable code, practical testing, and security-aware development. My background in business administration and digital marketing helps me think about "
+        "text": " building accessible, well-tested web applications with Vue, Nuxt, React, TypeScript, JavaScript, and a growing Python automation track. I work with a modern toolchain, including structured AI-assisted development where I stay in charge of design, review, and verification. I care about clear interfaces, maintainable code, practical testing, and security-aware development, with a growing focus on cybersecurity such as network traffic analysis and protocol reverse engineering for interoperability. My background in business administration and digital marketing helps me think about "
       },
       {
         "type": "emphasis",
@@ -74,15 +74,15 @@
   "journey": {
     "title": "Developer Journey",
     "items": [
-      "Currently working at OP Pohjola as a Software Developer Trainee, building accessible frontend features with React, TypeScript, SCSS, and design-system components in an international, regulated agile environment.",
-      "Also supporting REST API and Java/Spring Boot-related tasks, including maintenance and migration work where needed.",
+      "Currently building my own real-world applications for personal use and for people close to me, alongside focused personal development and investing.",
+      "Worked at OP Pohjola as a Software Developer Trainee in a fixed-term role that ended in August 2026, building accessible frontend features with React, TypeScript, SCSS, and design-system components in an international, regulated agile environment.",
+      "Also supported REST API and Java/Spring Boot-related tasks, including maintenance and migration work where needed.",
       "Previously worked on a backend-focused full-stack team project for City of Helsinki / Virittämö, using JavaScript, TypeScript, Node.js, Express, React, and MongoDB.",
       "Bachelor of Science in Economics and Business Administration from the University of Vaasa, major in Marketing and minor in Communications.",
       "Over 180 ECTS credits in Information Technology across Finnish higher-education institutions, including Metropolia University of Applied Sciences and the University of Helsinki.",
       "Completed the Full Stack Open course series at the University of Helsinki and participated in the DEFA project.",
       "Additional studies in DevOps with Docker, Cyber Security, and Python Programming at the University of Helsinki.",
-      "ICT degree from Business College Helsinki, graduating in April 2024 with a GPA of 4.95/5.",
-      "Personal projects in web development, Python tooling, automation, and accessible user interfaces."
+      "ICT degree from Business College Helsinki, graduating in April 2024 with a GPA of 4.95/5."
     ]
   },
   "certifications": {
@@ -105,15 +105,15 @@
     "title": "What Drives Me",
     "segments": [
       {
-        "text": "I'm currently open to new software developer opportunities where I can contribute to accessible, maintainable web applications and keep growing across modern frontend, full-stack JavaScript, and Python automation."
+        "text": "I'm currently open to new software developer opportunities where I can contribute to accessible, maintainable web applications and keep growing across modern frontend, full-stack JavaScript, Python automation, and cybersecurity."
       }
     ]
   },
   "contact": {
     "title": "Get in Touch",
-    "linkedinPrompt": "Reach out on LinkedIn if you would like to discuss a software development role or a relevant project.",
+    "emailPrompt": "Reach out by email if you would like to discuss a software development role or a relevant project.",
     "githubPrompt": "You can also find my work on GitHub.",
-    "imageAlt": "Reach out via LinkedIn",
+    "imageAlt": "Email address: angelicaroselie@hotmail.com",
     "visitLinkedin": "Visit my LinkedIn profile",
     "visitGithub": "Visit my GitHub profile"
   },
@@ -181,6 +181,8 @@
   },
   "projectCard": {
     "technologiesLabel": "Technologies used",
+    "showMoreHighlights": "Show {count} more",
+    "showLessHighlights": "Show less",
     "linkAriaLabel": "Visit {linkText} for {projectTitle} (opens in new tab)"
   }
 }

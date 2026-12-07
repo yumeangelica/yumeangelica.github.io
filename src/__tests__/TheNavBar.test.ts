@@ -40,7 +40,8 @@ describe('TheNavBar.vue', () => {
     expect(wrapper.text()).toContain('Home')
     expect(wrapper.text()).toContain('Projects')
     expect(wrapper.text()).toContain('GitHub')
-    expect(wrapper.text()).toContain('LinkedIn')
+    // LinkedIn is hidden for now (SHOW_LINKEDIN in src/socialLinks.ts)
+    expect(wrapper.text()).not.toContain('LinkedIn')
   })
 
   it('renders skip to content link for accessibility', () => {
@@ -137,7 +138,8 @@ describe('TheNavBar.vue', () => {
     const wrapper = createWrapper()
     const externalLinks = wrapper.findAll('a[target="_blank"]')
 
-    expect(externalLinks.length).toBe(2)
+    // GitHub only while LinkedIn is hidden (SHOW_LINKEDIN in src/socialLinks.ts)
+    expect(externalLinks.length).toBe(1)
     externalLinks.forEach((link) => {
       expect(link.attributes('rel')).toBe('noopener')
     })

@@ -3,6 +3,39 @@
     {
       "type": "fullstack",
       "isMain": true,
+      "title": "Mobile game preservation (private)",
+      "imageURL": "/assets/projects/game-preservation-project.webp",
+      "imageWidth": 2000,
+      "imageHeight": 1030,
+      "technologyTitles": [
+        "TypeScript",
+        "PixiJS",
+        "Python",
+        "Bun",
+        "Biome",
+        "Nuxt",
+        "Vue.js",
+        "SQLite",
+        "Java",
+        "Azure",
+        "Linux",
+        "Git"
+      ],
+      "additionalInfo": [
+        "Private, non-commercial project that turned a discontinued mobile game into a fully working private game of my own, modernized and kept playable after the official shutdown; no original game code or assets are published",
+        "Security-focused protocol analysis on my own devices and account: captured and decoded live gameplay traffic (tcpdump/tshark pcaps, TCP stream reassembly, TLS, Protobuf) and statically analyzed the client with Ghidra, JADX, and Androguard to document 560 protocol operations for interoperability",
+        "Rebuilt the game's online side as my own Python (aiohttp) game server that hosts a private real-time multiplayer world behind a VPN, not just a single-player restore: players visit each other's parks, and friends, mail, contests, and trophies work end to end, covered by 3,000+ pytest tests and checked with Ruff and basedpyright",
+        "Got the original Android client working again and modernized it for private use by removing a large amount of technical debt: third-party ad, tracking, analytics, and store SDKs removed, everything served only by my own server over HTTPS, its own app ID next to the original, and a new account switcher",
+        "Fixed long-standing bugs the original developer never fixed, each traced from captured evidence and locked down with regression tests",
+        "Now developing a new TypeScript client on PixiJS and Bun that rebuilds the rendering and UI from documented game data, with a Kotlin Android shell planned",
+        "Structured AI-assisted development, not vibe coding: a multi-model workflow (Claude Code and Codex) with task cards, handoffs, and cross-model code reviews, where I own the architecture and decisions and every change passes my review, tests, and evidence checks before it lands",
+        "Runs on an Azure Linux VM behind a VPN as systemd services, with SHA-256-verified archives and a local Nuxt 4 + SQLite web app for browsing preserved content"
+      ],
+      "links": []
+    },
+    {
+      "type": "fullstack",
+      "isMain": true,
       "title": "NeedyPet Care Tracker (Nuxt 4)",
       "imageURL": "/assets/projects/needypet-care-tracker-project.webp",
       "imageWidth": 2002,
@@ -299,6 +332,10 @@
           "url": "/assets/logos/pinia-for-vue-logo.svg"
         },
         {
+          "title": "PixiJS",
+          "url": "/assets/logos/pixijs-original.svg"
+        },
+        {
           "title": "React",
           "url": "/assets/logos/react-original-wordmark.svg"
         },
@@ -431,6 +468,10 @@
         {
           "title": "Raspberry Pi",
           "url": "/assets/logos/raspberrypi-original-wordmark.svg"
+        },
+        {
+          "title": "Linux",
+          "url": "/assets/logos/linux-original.svg"
         }
       ]
     }
