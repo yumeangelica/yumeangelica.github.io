@@ -18,6 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "pr-description": "bun run scripts/pr-description.ts",
+    "build:kitty": "bun run scripts/pixel-kitty/build.ts",
     "patch-push": "bun run scripts/release-push.ts patch",
     "minor-push": "bun run scripts/release-push.ts minor",
     "major-push": "bun run scripts/release-push.ts major",

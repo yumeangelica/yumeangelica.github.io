@@ -99,6 +99,7 @@ Current accessibility considerations include:
 - Keyboard-focus styles for interactive elements
 - Reduced-motion support via `prefers-reduced-motion`
 - Keyboard-accessible seasonal effects toggle, hidden in reduced-motion and forced-colors modes
+- Pause/play toggle on the animated pixel kitty, paused by default in reduced-motion mode
 - Alt text for meaningful images, with decorative imagery hidden from assistive tech
 - "Opens in new tab" cues on external links
 - Mobile-first layout with 44px touch targets, safe-area handling, and reduced-motion support
@@ -133,6 +134,24 @@ and update the focused test. It checks both switches with a simulated clock.
 ```bash
 bun run test src/__tests__/TheSeasonalEffect.test.ts
 ```
+
+## Pixel kitty
+
+A small retro pixel kitty sits on the footer line of the home page. It is a 71×50
+GIF89a with a transparent background, shown at 2× with crisp pixels. Its heart beats
+and it blinks happily now and then. The kitty is also its own button: clicking or
+tapping it pauses or resumes the animation. It starts paused when the browser
+requests reduced motion.
+
+The pixels are drawn as text maps in
+[`scripts/pixel-kitty/sprite.ts`](scripts/pixel-kitty/sprite.ts), one character per
+pixel. After editing a map, regenerate both GIFs in `public/assets/decor/`:
+
+```bash
+bun run build:kitty
+```
+
+`src/__tests__/pixelKitty.test.ts` fails if the committed GIFs no longer match the maps.
 
 ## Security, privacy, and public-safety notes
 

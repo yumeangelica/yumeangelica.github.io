@@ -38,6 +38,9 @@
     "snowfall": "Snowfall",
     "blossoms": "Cherry blossom petals"
   },
+  "kitty": {
+    "animation": "Pixel kitty animation"
+  },
   "intro": {
     "title": "Software Development Portfolio",
     "segments": [

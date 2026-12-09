@@ -129,14 +129,27 @@
         </a>
       </div>
     </section>
+
+    <!-- Retro pixel kitty sitting on the footer line. The kitty itself is the
+         pause/play toggle for its looping GIF (WCAG 2.2.2). -->
+    <div class="kitty-perch">
+      <button type="button" class="kitty-toggle" :aria-pressed="kittyAnimated" :aria-label="$t('kitty.animation')"
+        :title="$t('kitty.animation')" @click="kittyAnimated = !kittyAnimated">
+        <img class="kitty-sprite" :src="kittySrc" alt="" width="71" height="50" loading="lazy" decoding="async" />
+      </button>
+    </div>
   </template>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue'
 import { fetchData } from '../dataCache'
+import { prefersReducedMotion } from '../scroll'
 import { LINKEDIN_URL, SHOW_LINKEDIN } from '../socialLinks'
 import type { Technology } from '../types/portfolio'
+
+const KITTY_ANIMATED_SRC = '/assets/decor/kiisu-retro.gif'
+const KITTY_STILL_SRC = '/assets/decor/kiisu-retro-still.gif'
 
 interface CategorizedTechnologyGroup {
   name: string
@@ -150,6 +163,7 @@ interface PageHomeState {
   fetchError: boolean
   showLinkedin: boolean
   linkedinUrl: string
+  kittyAnimated: boolean
 }
 
 export default defineComponent({
@@ -162,7 +176,14 @@ export default defineComponent({
       fetchError: false,
       showLinkedin: SHOW_LINKEDIN,
       linkedinUrl: LINKEDIN_URL,
+      // Reduced-motion users start with the still frame; one tap animates it
+      kittyAnimated: !prefersReducedMotion(),
     }
+  },
+  computed: {
+    kittySrc(): string {
+      return this.kittyAnimated ? KITTY_ANIMATED_SRC : KITTY_STILL_SRC
+    },
   },
   mounted() {
     this.fetchTechnologies()
@@ -298,6 +319,35 @@ export default defineComponent({
   width: 20px;
   height: 20px;
   flex-shrink: 0;
+}
+
+/* Pixel kitty sits on the footer hairline: the negative bottom margin cancels
+   the footer's top gap, so the line runs right under its paws. The sprite is
+   horizontally symmetric around the body, so centering it centers the kitty. */
+.kitty-perch {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(20px, 4vw, 36px);
+  margin-bottom: calc(-1 * var(--footer-gap));
+}
+
+/* The kitty is its own toggle: no button chrome, just the focus ring */
+.kitty-toggle {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Native 71×50 GIF at a crisp 2×, hard pixel edges like an old homepage */
+.kitty-sprite {
+  display: block;
+  width: 142px;
+  height: auto;
+  image-rendering: pixelated;
 }
 
 /* Photo column centers vertically against the intro text */

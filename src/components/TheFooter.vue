@@ -21,7 +21,7 @@ footer {
   color: var(--color-text);
   text-align: center;
   padding: 20px 15px 24px;
-  margin-top: clamp(24px, 4vw, 40px);
+  margin-top: var(--footer-gap);
   font-size: 0.9rem;
   /* Soft hairline above, same divider language as the page sections */
   background: linear-gradient(to right, transparent, var(--color-primary-light), transparent) top center / min(420px, 70%) 1px no-repeat;
