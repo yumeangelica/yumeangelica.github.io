@@ -1,12 +1,18 @@
 import { mount } from '@vue/test-utils'
 import PageHome from 'pages/PageHome.vue'
 import { fetchData as fetchDataImport } from '../dataCache'
+import { prefersReducedMotion as prefersReducedMotionImport } from '../scroll'
 
 vi.mock('../dataCache', () => ({
   fetchData: vi.fn(),
 }))
 
+vi.mock('../scroll', () => ({
+  prefersReducedMotion: vi.fn(() => false),
+}))
+
 const fetchData = vi.mocked(fetchDataImport)
+const prefersReducedMotion = vi.mocked(prefersReducedMotionImport)
 
 const i18nMocks = {
   $t: (key: string): string => {
@@ -33,6 +39,7 @@ const i18nMocks = {
       'contact.visitGithub': 'Visit my GitHub profile',
       'nav.github': 'GitHub',
       'nav.linkedin': 'LinkedIn',
+      'kitty.animation': 'Pixel kitty animation',
     }
     return messages[key] || key
   },
@@ -161,5 +168,55 @@ describe('PageHome.vue', () => {
     const contactImage = wrapper.find('.contact-image')
     expect(contactImage.attributes('width')).toBe('8072')
     expect(contactImage.attributes('height')).toBe('767')
+  })
+
+  it('lets the pixel kitty pause and resume its looping animation', async () => {
+    fetchData.mockResolvedValueOnce({ projects: [], technologies: [] })
+
+    const wrapper = mount(PageHome, {
+      global: {
+        mocks: i18nMocks,
+      },
+    })
+
+    await flushPromises()
+
+    const toggle = wrapper.find('.kitty-toggle')
+    expect(toggle.attributes('type')).toBe('button')
+    expect(toggle.attributes('aria-label')).toBe('Pixel kitty animation')
+    expect(toggle.attributes('aria-pressed')).toBe('true')
+
+    const sprite = wrapper.find('.kitty-sprite')
+    expect(sprite.attributes('alt')).toBe('')
+    expect(sprite.attributes('src')).toBe('/assets/decor/kiisu-retro.gif')
+    expect(sprite.attributes('width')).toBe('71')
+    expect(sprite.attributes('height')).toBe('50')
+
+    await toggle.trigger('click')
+
+    expect(toggle.attributes('aria-pressed')).toBe('false')
+    expect(wrapper.find('.kitty-sprite').attributes('src')).toBe(
+      '/assets/decor/kiisu-retro-still.gif',
+    )
+  })
+
+  it('starts the pixel kitty still when the user prefers reduced motion', async () => {
+    prefersReducedMotion.mockReturnValueOnce(true)
+    fetchData.mockResolvedValueOnce({ projects: [], technologies: [] })
+
+    const wrapper = mount(PageHome, {
+      global: {
+        mocks: i18nMocks,
+      },
+    })
+
+    await flushPromises()
+
+    expect(wrapper.find('.kitty-toggle').attributes('aria-pressed')).toBe(
+      'false',
+    )
+    expect(wrapper.find('.kitty-sprite').attributes('src')).toBe(
+      '/assets/decor/kiisu-retro-still.gif',
+    )
   })
 })
